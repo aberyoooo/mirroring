@@ -7,12 +7,12 @@ phases:
   build:
     commands:
       - echo Building Docker image...
-      - docker build -t DBMigration . --platform linux/amd64
-      - docker tag DBMigration:latest 211125408632.dkr.ecr.ap-northeast-1.amazonaws.com/aberyo:DBMigration
+      - docker build -t dbmigration . --platform linux/amd64
+      - docker tag dbmigration:latest 211125408632.dkr.ecr.ap-northeast-1.amazonaws.com/aberyo:dbmigration
   post_build:
     commands:
       - echo Pushing Docker image...
-      - docker push 211125408632.dkr.ecr.ap-northeast-1.amazonaws.com/aberyo:DBMigration
+      - docker push 211125408632.dkr.ecr.ap-northeast-1.amazonaws.com/aberyo:dbmigration
 artifacts:
   files:
     - '**/*'
