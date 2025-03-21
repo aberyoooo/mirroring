@@ -1,0 +1,20 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      java: corretto17
+    commands:
+      - curl -L https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/9.22.1/flyway-commandline-9.22.1-linux-x64.tar.gz | tar xz
+      - export PATH=$PATH:$(pwd)/flyway-9.22.1
+  build:
+    commands:
+      - echo Running Flyway migration...
+      - flyway \
+          -url=jdbc:mysql://database-1.czsu0m4wg3vh.ap-northeast-1.rds.amazonaws.com:3306/database-1 \
+          -user=admin \
+          -password=password \
+          -locations=filesystem:sql \
+          migrate
+artifacts:
+  files:
+    - '**/*'
