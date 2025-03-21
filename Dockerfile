@@ -1,4 +1,4 @@
-FROM nginx:;atest
+FROM nginx:latest
 
 
 # コンテナ起動時に Nginx を起動
